@@ -1,0 +1,62 @@
+// This is your Prisma schema file for uinpomenfess
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum FessStatus {
+  QUEUED
+  PUBLISHING
+  PUBLISHED
+  REJECTED
+  FAILED
+}
+
+enum FessTemplate {
+  LANGIT
+  KACA
+  STIKER
+  CUSTOM
+}
+
+model Fess {
+  id              String       @id @default(cuid())
+  ticketCode      String       @unique // Format unik: #XXXX-XXXX
+  category        String       @default("Umum")
+  slides          Json         // Array JSON 1-5 teks slide (maks 400 karakter/slide)
+  caption         String?      @db.Text // Deskripsi/caption Instagram (default sama dengan isi desain, bisa diedit)
+  fromText        String?      // Opsional: pengirim
+  toText          String?      // Opsional: penerima
+  template        FessTemplate @default(LANGIT)
+  customBgColor   String?      // Hex warna latar untuk template CUSTOM
+  customTextColor String?      // Hex warna teks untuk template CUSTOM
+  imageUrls       Json         // Array JSON URL gambar hasil render Satori/@vercel/og (1080x1350px)
+  status          FessStatus   @default(QUEUED)
+  rejectionReason String?      @db.Text // Alasan penolakan jika ditolak Filter Lapis 1 atau Lapis 2
+  igMediaId       String?      // Media ID dari Instagram Graph API
+  igPermalink     String?      @db.Text // Link postingan Instagram yang sudah tayang
+  retryCount      Int          @default(0)
+  errorMessage    String?      @db.Text // Catatan error teknis jika gagal publish
+  publishedAt     DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  @@index([status, createdAt])
+  @@index([status, publishedAt])
+  @@index([ticketCode])
+}
+
+// Tabel rate limit berbasis hash IP (tidak pernah menyimpan alamat IP asli demi menjaga anonimitas)
+model RateLimitLog {
+  id        String   @id @default(cuid())
+  ipHash    String
+  createdAt DateTime @default(now())
+
+  @@index([ipHash, createdAt])
+}

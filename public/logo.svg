@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">UINPO MENFESS</title>
+  <desc id="desc">Logo UINPO MENFESS dengan ikon masjid, amplop, dan pesawat kertas berwarna navy dan kuning.</desc>
+  <defs>
+    <style>
+      .navy{stroke:#08275E;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .yellow{stroke:#FFC20E;fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .display{font-family:Montserrat,Arial,sans-serif;font-weight:900;font-style:italic}
+    </style>
+  </defs>
+  <g transform="translate(0 5)">
+    <!-- Arch / mosque silhouette -->
+    <path d="M300 410V310C300 190 390 115 500 65C610 115 700 190 700 310V410" class="navy" stroke-width="34"/>
+    <path d="M350 315C350 235 415 180 500 140C585 180 650 235 650 315" class="navy" stroke-width="12"/>
+    <path d="M500 182V300M477 225L500 195L523 225M455 300L470 275H530L545 300" class="navy" stroke-width="12"/>
+    <path d="M430 300H570" class="navy" stroke-width="10"/>
+    <!-- Envelope -->
+    <rect x="265" y="340" width="470" height="285" rx="30" class="navy" stroke-width="26"/>
+    <path d="M280 365L500 525L720 365M280 610L435 470M720 610L565 470" class="navy" stroke-width="24"/>
+    <!-- Paper plane -->
+    <path d="M690 215L900 145L820 365L775 290L690 215Z" fill="#FFC20E" stroke="#08275E" stroke-width="18" stroke-linejoin="round"/>
+    <path d="M775 290L900 145L755 245" fill="none" stroke="#08275E" stroke-width="12" stroke-linejoin="round"/>
+    <!-- Motion swoosh and accents -->
+    <path d="M220 620C350 700 690 640 810 470" class="yellow" stroke-width="18"/>
+    <path d="M220 260L180 225M250 235L240 180" class="yellow" stroke-width="18"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="500" y="790" text-anchor="middle" class="display" font-size="190" fill="#08275E" letter-spacing="-8">UINPO</text>
+  <text x="500" y="925" text-anchor="middle" class="display" font-size="112" fill="#FFC20E" letter-spacing="1">MENFESS</text>
+  <path d="M270 955Q500 925 730 955" class="yellow" stroke-width="10"/>
+</svg>
