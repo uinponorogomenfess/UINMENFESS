@@ -1,4 +1,4 @@
-// This is your Prisma schema file for uinpomenfess
+// This is your Prisma schema file for uinpomenfess (Supabase PostgreSQL)
 // Learn more: https://pris.ly/d/prisma-schema
 
 generator client {
@@ -6,8 +6,9 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 enum FessStatus {
@@ -27,18 +28,18 @@ enum FessTemplate {
 
 model Fess {
   id              String       @id @default(cuid())
-  ticketCode      String       @unique // Format unik: #XXXX-XXXX
+  ticketCode      String       @unique // ID internal unik
   category        String       @default("Umum")
   slides          Json         // Array JSON 1-5 teks slide (maks 400 karakter/slide)
   caption         String?      @db.Text // Deskripsi/caption Instagram (default sama dengan isi desain, bisa diedit)
   fromText        String?      // Opsional: pengirim
   toText          String?      // Opsional: penerima
-  template        FessTemplate @default(LANGIT)
-  customBgColor   String?      // Hex warna latar untuk template CUSTOM
-  customTextColor String?      // Hex warna teks untuk template CUSTOM
-  imageUrls       Json         // Array JSON URL gambar hasil render Satori/@vercel/og (1080x1350px)
+  template        FessTemplate @default(CUSTOM)
+  customBgColor   String?      // #0B0D12 (Hitam) atau #FFFFFF (Putih)
+  customTextColor String?      // #FFFFFF (Hitam) atau #0B1220 (Putih)
+  imageUrls       Json         // Array JSON URL HTTPS gambar hasil render Satori/@vercel/og (1080x1350px)
   status          FessStatus   @default(QUEUED)
-  rejectionReason String?      @db.Text // Alasan penolakan jika ditolak Filter Lapis 1 atau Lapis 2
+  rejectionReason String?      @db.Text // Alasan penolakan jika ditolak Filter Otomatis
   igMediaId       String?      // Media ID dari Instagram Graph API
   igPermalink     String?      @db.Text // Link postingan Instagram yang sudah tayang
   retryCount      Int          @default(0)
