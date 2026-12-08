@@ -1,6 +1,7 @@
 [build]
   command = "npm run build"
   publish = ".next"
+  functions = "netlify/functions"
 
 [build.environment]
   # Abaikan .env.example dan variabel konfigurasi non-rahasia (seperti "v21.0") dari secrets scanner Netlify
