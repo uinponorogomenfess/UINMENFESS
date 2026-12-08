@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Abaikan .env.example dan variabel konfigurasi non-rahasia (seperti "v21.0") dari secrets scanner Netlify
+  SECRETS_SCAN_OMIT_PATHS = ".env.example,.netlify/**,.next/**"
+  SECRETS_SCAN_OMIT_KEYS = "IG_GRAPH_API_VERSION,GEMINI_MODEL,STORAGE_PROVIDER,SUPABASE_STORAGE_BUCKET,S3_REGION,S3_BUCKET,RATE_LIMIT_MAX_PER_HOUR,SKIP_AI_MODERATION,NEXT_PUBLIC_APP_URL,NEXT_PUBLIC_TURNSTILE_SITE_KEY"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
